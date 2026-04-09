@@ -5,31 +5,64 @@
 }
 
 body {
-    background-color: #121212;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: all 0.3s ease;
 }
 
-.forMoreView {
-    display: flex;
-    align-items: end;
-
-}
-button > img {
-    height: 25px;
-    width: 25px;
-}
-.searchInput {
-    margin-top: 40px;
-    border: solid 3px #444;
-    border-radius: 10px;
-    width: 30vw;
-    height: 50px;
-    font-size: 20px;
+/* Estilos que seu JavaScript espera encontrar */
+.pokemonDiv {
+    background-color: #222;
+    border-radius: 20px;
+    width: calc(100% / 3 - 16px);
+    transition: all 0.3s ease;
+    position: relative;
+    overflow: hidden;
 }
 
+.name {
+    color: #fff;
+    text-decoration: underline #222;
+    font-size: 50px;
+    margin: 0 40px 10px 0;
+    transition: all 0.3s ease;
+}
+
+
+/* Estilos modernos adicionais */
 .search {
     display: flex;
     flex-direction: column;
     align-items: center;
+    padding: 20px;
+    background: rgba(0, 0, 0, 0.3);
+    backdrop-filter: blur(10px);
+    border-radius: 0 0 30px 30px;
+    margin-bottom: 20px;
+}
+
+.search > div {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+}
+
+.searchInput {
+    margin-top: 40px;
+    border: none;
+    border-radius: 50px;
+    width: 40vw;
+    height: 70px;
+    font-size: 20px;
+    padding: 0 20px;
+    background: white;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+}
+
+.searchInput:focus {
+    outline: none;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    transform: translateY(-2px);
 }
 
 #toggleMode {
@@ -37,60 +70,106 @@ button > img {
     position: absolute;
     color: #fff;
     align-self: end;
-}
-select:hover {
-    border-color: #888;
+    background: rgba(0, 0, 0, 0.5);
+    border: 2px solid rgba(255, 255, 255, 0.3);
+    padding: 10px 20px;
+    border-radius: 50px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-weight: 600;
 }
 
-select:focus {
-    outline: none;
-    border-color: #555;
+#toggleMode:hover {
+    background: rgba(0, 0, 0, 0.7);
+    transform: translateY(-2px);
 }
 
 .searchButton {
-    box-shadow: #000;
+    position: relative;
+    right: 90px;
     margin: 40px 0 0 10px;
-    padding: 2px 10px;
-    border: solid 1px #000;
-    border-radius: 10px;
+    padding: 0;
+    border: none;
+    border-radius: 50%;
+    width: 50px;
+    height: 50px;
+    background: linear-gradient(135deg, #000, #333);
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: flex;
+    align-items: center;
+    justify-content: center;
 }
+
 .searchButton:hover {
-    background-color: #ccc;
+    transform: scale(1.05);
+    background: linear-gradient(135deg, #222, #444);
 }
+
+.searchButton i {
+    color: white;
+    font-size: 20px;
+}
+
+.searchButton img {
+    display: none;
+}
+
 .pokemons {
     justify-content: center;
     gap: 16px;
     min-height: 100vh;
     display: flex;
     flex-wrap: wrap;
+    padding: 20px;
 }
+
 .copyPokemon {
     display: flex;
     justify-content: end;
     background-color: #222;
     border-radius: 20px;
     width: calc(100% / 3 - 16px);
-
+    transition: all 0.3s ease;
 }
+
 .pokemonDiv {
     display: flex;
     justify-content: end;
     background-color: #222;
     border-radius: 20px;
     width: calc(100% / 3 - 16px);
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
 }
+
+.pokemonDiv:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
+}
+
 .title {
     margin-left: 50px;
     font-size: 70px;
     color: #fff;
     font-family: monospace;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+}
+
+.titleFavorite {
+    margin-left: 50px;
+    font-size: 70px;
+    color: #fff;
+    font-family: monospace;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+    display: block;
 }
 
 .name {
     color: #fff;
-    text-decoration: none;
     font-size: 50px;
     margin: 0 40px 10px 0;
+    transition: all 0.3s ease;
 }
 
 .name::first-letter {
@@ -98,7 +177,8 @@ select:focus {
 }
 
 .name:hover {
-    color: #999;
+    color: #ccc;
+    transform: scale(1.05);
 }
 
 .informations {
@@ -114,11 +194,21 @@ select:focus {
     border-radius: 50px;
     font-size: 30px;
     padding: 4px 10px;
+    transition: transform 0.2s ease;
+}
+
+.type:hover {
+    transform: scale(1.05);
 }
 
 .sprite {
     width: 13vw;
     height: 13vw;
+    transition: transform 0.3s ease;
+}
+
+.pokemonDiv:hover .sprite {
+    transform: scale(1.1);
 }
 
 .name {
@@ -128,60 +218,25 @@ select:focus {
     font-size: 2vw;
 }
 
-.fire {
-    background-color: #f40;
-}
-.water {
-    background-color: #04f;
-}
-.bug {
-    background-color: #0a0;
-}
-.flying {
-    background-color: #aaa;
-}
-.rock {
-    background-color: #620;
-}
-.poison {
-    background-color: #70f;
-}
-.ground {
-    background-color: #950;
-}
-.grass {
-    background-color: #0f0;
-}
-.fighting {
-    background-color: #f90;
-}
-.psychic {
-    background-color: #f0f;
-}
-.normal {
-    background-color: #856;
-}
-.fairy {
-    background-color: #f08;
-}
-.electric {
-    background-color: #fb0;
-}
-.ice {
-    background-color: #0aa;
-}
-.steel {
-    background-color: #56555c;
-}
-.ghost {
-    background-color: darkslateblue;
-}
-.dark {
-    background-color: #3d1b43;
-}
-.dragon {
-    background-color: #07f;
-}
+/* Cores dos tipos */
+.fire { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
+.water { background: linear-gradient(135deg, #4dabf7, #1c7ed6); }
+.bug { background: linear-gradient(135deg, #94d82d, #5c940d); }
+.flying { background: linear-gradient(135deg, #bac8ff, #748ffc); color: #333; }
+.rock { background: linear-gradient(135deg, #d8b4a0, #a66b38); }
+.poison { background: linear-gradient(135deg, #b197fc, #ae3ec9); }
+.ground { background: linear-gradient(135deg, #e5997a, #d9480f); }
+.grass { background: linear-gradient(135deg, #51cf66, #37b24d); }
+.fighting { background: linear-gradient(135deg, #ff8787, #e03131); }
+.psychic { background: linear-gradient(135deg, #f783ac, #e64980); }
+.normal { background: linear-gradient(135deg, #ced4da, #adb5bd); color: #333; }
+.fairy { background: linear-gradient(135deg, #fcc2d7, #f06595); color: #333; }
+.electric { background: linear-gradient(135deg, #ffd43b, #f59f00); color: #333; }
+.ice { background: linear-gradient(135deg, #a5d8ff, #5c7cfa); color: #333; }
+.steel { background: linear-gradient(135deg, #adb5bd, #868e96); }
+.ghost { background: linear-gradient(135deg, #b197fc, #845ef7); }
+.dark { background: linear-gradient(135deg, #5f3dc4, #3b1f8e); }
+.dragon { background: linear-gradient(135deg, #845ef7, #5f3dc4); }
 
 .favorite {
     align-self: end;
@@ -203,6 +258,11 @@ select:focus {
         2% 35%,
         39% 35%
     );
+    transition: all 0.3s ease;
+}
+
+.favorite:hover {
+    transform: scale(1.1);
 }
 
 .forMore {
@@ -220,13 +280,70 @@ select:focus {
     border-radius: 12px;
     border: solid 3px #fff;
     padding: 3px 30px;
-    background-color: #121212;
+    background: linear-gradient(135deg, #000, #333);
+    cursor: pointer;
+    transition: all 0.3s ease;
 }
 
 .viewMore:hover {
     transition: .5s;
-    background-color: #fff;
+    background: linear-gradient(135deg, #fff, #ddd);
     color: #000;
+    transform: translateY(-2px);
+}
+
+/* Responsividade */
+@media (max-width: 768px) {
+    .pokemonDiv, .copyPokemon {
+        width: calc(50% - 16px);
+    }
+    
+    .name {
+        font-size: 5vw;
+    }
+    
+    .title, .titleFavorite {
+        font-size: 40px;
+        margin-left: 20px;
+    }
+    
+    .type {
+        font-size: 4vw;
+    }
+    
+    .searchInput {
+        width: 60vw;
+    }
+}
+
+@media (max-width: 480px) {
+    .pokemonDiv, .copyPokemon {
+        width: 100%;
+    }
+    
+    .searchInput {
+        width: 70vw;
+    }
+    
+    .title, .titleFavorite {
+        font-size: 30px;
+    }
+}
+
+/* Animações */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.pokemonDiv {
+    animation: fadeIn 0.5s ease forwards;
 }
 
 /* Abaixo é o css da segunda página --------------------------------------------------------------------------------------------------------------------*/

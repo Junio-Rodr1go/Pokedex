@@ -16,13 +16,13 @@ document.addEventListener('DOMContentLoaded', () => {
         .then(resp => resp.json())
         .then(obj => {
             name.innerHTML = obj.name + `#${obj.id}`
-            obj.types.forEach( type => {
+            obj.types.forEach(type => {
                 infos.innerHTML += `<div class="typePokemon ${type.type.name}">${type.type.name}</div>`
             })
-            obj.stats.forEach( stat => {
+            obj.stats.forEach(stat => {
                 status.innerHTML += `<div class="atrr"> <div>${stat.stat.name}</div> <div>${stat.base_stat}</div> </div>`
             })
-            obj.abilities.forEach( e => {
+            obj.abilities.forEach(e => {
                 habilidades.innerHTML += `<div class="ability">${e.ability.name}</div>`
             })
             png.src = obj.sprites.other["official-artwork"].front_default
@@ -34,7 +34,7 @@ document.addEventListener('DOMContentLoaded', () => {
         status.style.color = '#000'
         const folhasDeEstilo = document.styleSheets;
 
-        const folha = folhasDeEstilo[0];
+        const folha = folhasDeEstilo[2];
 
         for (let i = 0; i < folha.cssRules.length; i++) {
             const regra = folha.cssRules[i];
@@ -44,6 +44,22 @@ document.addEventListener('DOMContentLoaded', () => {
             }
             if (regra.selectorText === '.back') {
                 regra.style.backgroundColor = '#000';  // Alterar a cor de fundo
+            }
+        }
+    } else {
+        document.body.style.backgroundColor = '#222'
+        name.style.color = '#fff'
+        habilidades.style.color = '#fff'
+        status.style.color = '#fff'
+
+        for (let i = 0; i < folha.cssRules.length; i++) {
+            const regra = folha.cssRules[i];
+
+            if (regra.selectorText === '.arrow') {
+                regra.style.borderRight = '10px solid #000';  // Alterar a cor de fundo
+            }
+            if (regra.selectorText === '.back') {
+                regra.style.backgroundColor = '#fff';  // Alterar a cor de fundo
             }
         }
     }

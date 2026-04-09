@@ -26,7 +26,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         const folhasDeEstilo = document.styleSheets;
 
-        const folha = folhasDeEstilo[0];
+        const folha = folhasDeEstilo[2];
 
         for (let i = 0; i < folha.cssRules.length; i++) {
             const regra = folha.cssRules[i];
@@ -36,9 +36,9 @@ document.addEventListener('DOMContentLoaded', () => {
                 regra.style.color = '#fff';
                 regra.style.border = 'none';
             }
+            
             if (regra.selectorText === '.name') {
                 regra.style.color = '#fff';
-                regra.style.textDecoration = 'underline #222';
             }
         }
 
@@ -53,7 +53,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         toggleMode.style.backgroundColor = '#121212'
         const body = document.body
-        body.style.backgroundColor = '#f4f4f4'
+        body.style.backgroundColor = 'whitesmoke'
         body.style.color = '#000'
 
         title.style.color = '#000'
@@ -61,19 +61,17 @@ document.addEventListener('DOMContentLoaded', () => {
         
         const folhasDeEstilo = document.styleSheets;
 
-        const folha = folhasDeEstilo[0];
+        const folha = folhasDeEstilo[2];
 
         for (let i = 0; i < folha.cssRules.length; i++) {
             const regra = folha.cssRules[i];
 
             if (regra.selectorText === '.pokemonDiv') {
-                regra.style.backgroundColor = '#f0f0f0';  // Alterar a cor de fundo
+                regra.style.backgroundColor = 'aliceblue';  // Alterar a cor de fundo
                 regra.style.color = '#000';
-                regra.style.border = 'solid 2px #000';
             }
             if (regra.selectorText === '.name') {
-                regra.style.color = '#000'
-                regra.style.textDecoration = 'underline #f0f0f0';
+                regra.style.color = '#000';
             }
         }
         return false
