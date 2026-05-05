@@ -1,536 +1,356 @@
-* {
+*, *::before, *::after {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+:root {
+    --bg: #121212;
+    --surface: #222;
+    --text: #fff;
+    --subtext: #ccc;
+    --border: rgba(255,255,255,0.15);
+}
+
+body.light {
+    --bg: #f4f4f4;
+    --surface: #fff;
+    --text: #111;
+    --subtext: #444;
+    --border: rgba(0,0,0,0.1);
+}
+
 body {
-    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-    transition: all 0.3s ease;
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'Segoe UI', sans-serif;
+    transition: background 0.3s, color 0.3s;
 }
 
-/* Estilos que seu JavaScript espera encontrar */
-.pokemonDiv {
-    background-color: #222;
-    border-radius: 20px;
-    width: calc(100% / 3 - 16px);
-    transition: all 0.3s ease;
-    position: relative;
-    overflow: hidden;
-}
-
-.name {
-    color: #fff;
-    text-decoration: underline #222;
-    font-size: 50px;
-    margin: 0 40px 10px 0;
-    transition: all 0.3s ease;
-}
-
-
-/* Estilos modernos adicionais */
+/* ── Header ── */
 .search {
     display: flex;
-    flex-direction: column;
     align-items: center;
-    padding: 20px;
-    background: rgba(0, 0, 0, 0.3);
-    backdrop-filter: blur(10px);
-    border-radius: 0 0 30px 30px;
-    margin-bottom: 20px;
-}
-
-.search > div {
-    display: flex;
+    justify-content: center;
     gap: 10px;
-    align-items: center;
+    padding: 20px;
+    background: rgba(0,0,0,0.25);
+    backdrop-filter: blur(10px);
+    border-radius: 0 0 24px 24px;
+    margin-bottom: 24px;
+    position: relative;
 }
 
 .searchInput {
-    margin-top: 40px;
     border: none;
     border-radius: 50px;
     width: 40vw;
-    height: 70px;
-    font-size: 20px;
+    height: 50px;
+    font-size: 18px;
     padding: 0 20px;
-    background: white;
-    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-    transition: all 0.3s ease;
+    background: var(--surface);
+    color: var(--text);
+    box-shadow: 0 2px 10px rgba(0,0,0,0.2);
+    transition: box-shadow 0.3s;
 }
 
 .searchInput:focus {
     outline: none;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-    transform: translateY(-2px);
-}
-
-#toggleMode {
-    margin: 10px;
-    position: absolute;
-    color: #fff;
-    align-self: end;
-    background: rgba(0, 0, 0, 0.5);
-    border: 2px solid rgba(255, 255, 255, 0.3);
-    padding: 10px 20px;
-    border-radius: 50px;
-    cursor: pointer;
-    transition: all 0.3s ease;
-    font-weight: 600;
-}
-
-#toggleMode:hover {
-    background: rgba(0, 0, 0, 0.7);
-    transform: translateY(-2px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.3);
 }
 
 .searchButton {
-    position: relative;
-    right: 90px;
-    margin: 40px 0 0 10px;
-    padding: 0;
-    border: none;
-    border-radius: 50%;
     width: 50px;
     height: 50px;
-    background: linear-gradient(135deg, #000, #333);
+    border: none;
+    border-radius: 50%;
+    background: #333;
+    color: #fff;
+    font-size: 18px;
     cursor: pointer;
-    transition: all 0.3s ease;
-    display: flex;
-    align-items: center;
-    justify-content: center;
+    transition: background 0.2s, transform 0.2s;
 }
 
-.searchButton:hover {
-    transform: scale(1.05);
-    background: linear-gradient(135deg, #222, #444);
-}
+.searchButton:hover { background: #555; transform: scale(1.05); }
 
-.searchButton i {
-    color: white;
+#toggleMode {
+    position: absolute;
+    right: 20px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    padding: 8px 16px;
     font-size: 20px;
+    cursor: pointer;
+    transition: background 0.3s;
 }
 
-.searchButton img {
-    display: none;
+/* ── Títulos ── */
+.title, .titleFavorite {
+    font-size: clamp(30px, 7vw, 70px);
+    font-family: monospace;
+    margin: 20px 0 10px 40px;
+    color: var(--text);
 }
 
-.pokemons {
-    justify-content: center;
-    gap: 16px;
-    min-height: 100vh;
+.titleFavorite { display: none; }
+
+/* ── Grid de cards ── */
+.pokemons, .favorites {
     display: flex;
     flex-wrap: wrap;
-    padding: 20px;
-}
-
-.copyPokemon {
-    display: flex;
-    justify-content: end;
-    background-color: #222;
-    border-radius: 20px;
-    width: calc(100% / 3 - 16px);
-    transition: all 0.3s ease;
+    justify-content: center;
+    gap: 16px;
+    padding: 0 20px 20px;
 }
 
 .pokemonDiv {
-    display: flex;
-    justify-content: end;
-    background-color: #222;
+    background: var(--surface);
     border-radius: 20px;
-    width: calc(100% / 3 - 16px);
-    transition: all 0.3s ease;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    width: calc(100% / 3 - 32px);
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 24px rgba(0,0,0,0.3);
+    animation: fadeIn 0.4s ease forwards;
+    transition: transform 0.3s, box-shadow 0.3s;
 }
 
 .pokemonDiv:hover {
-    transform: translateY(-10px);
-    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.4);
-}
-
-.title {
-    margin-left: 50px;
-    font-size: 70px;
-    color: #fff;
-    font-family: monospace;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-}
-
-.titleFavorite {
-    margin-left: 50px;
-    font-size: 70px;
-    color: #fff;
-    font-family: monospace;
-    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
-    display: block;
-}
-
-.name {
-    color: #fff;
-    font-size: 50px;
-    margin: 0 40px 10px 0;
-    transition: all 0.3s ease;
-}
-
-.name::first-letter {
-    text-transform: uppercase;
-}
-
-.name:hover {
-    color: #ccc;
-    transform: scale(1.05);
-}
-
-.informations {
-    color: #fff;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-family: monospace;
-}
-
-.type {
-    margin-bottom: 10px;
-    border-radius: 50px;
-    font-size: 30px;
-    padding: 4px 10px;
-    transition: transform 0.2s ease;
-}
-
-.type:hover {
-    transform: scale(1.05);
+    transform: translateY(-8px);
+    box-shadow: 0 16px 40px rgba(0,0,0,0.4);
 }
 
 .sprite {
     width: 13vw;
     height: 13vw;
-    transition: transform 0.3s ease;
+    transition: transform 0.3s;
 }
 
-.pokemonDiv:hover .sprite {
-    transform: scale(1.1);
+.pokemonDiv:hover .sprite { transform: scale(1.08); }
+
+.informations {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    gap: 6px;
 }
 
 .name {
-    font-size: 3vw;
-}
-.type {
-    font-size: 2vw;
+    color: var(--text);
+    font-size: clamp(16px, 3vw, 40px);
+    font-family: monospace;
+    text-decoration: none;
 }
 
-/* Cores dos tipos */
-.fire { background: linear-gradient(135deg, #ff6b6b, #ee5a24); }
-.water { background: linear-gradient(135deg, #4dabf7, #1c7ed6); }
-.bug { background: linear-gradient(135deg, #94d82d, #5c940d); }
-.flying { background: linear-gradient(135deg, #bac8ff, #748ffc); color: #333; }
-.rock { background: linear-gradient(135deg, #d8b4a0, #a66b38); }
-.poison { background: linear-gradient(135deg, #b197fc, #ae3ec9); }
-.ground { background: linear-gradient(135deg, #e5997a, #d9480f); }
-.grass { background: linear-gradient(135deg, #51cf66, #37b24d); }
-.fighting { background: linear-gradient(135deg, #ff8787, #e03131); }
-.psychic { background: linear-gradient(135deg, #f783ac, #e64980); }
-.normal { background: linear-gradient(135deg, #ced4da, #adb5bd); color: #333; }
-.fairy { background: linear-gradient(135deg, #fcc2d7, #f06595); color: #333; }
-.electric { background: linear-gradient(135deg, #ffd43b, #f59f00); color: #333; }
-.ice { background: linear-gradient(135deg, #a5d8ff, #5c7cfa); color: #333; }
-.steel { background: linear-gradient(135deg, #adb5bd, #868e96); }
-.ghost { background: linear-gradient(135deg, #b197fc, #845ef7); }
-.dark { background: linear-gradient(135deg, #5f3dc4, #3b1f8e); }
-.dragon { background: linear-gradient(135deg, #845ef7, #5f3dc4); }
+.name::first-letter { text-transform: uppercase; }
+
+.informations a { text-decoration: none; }
+.informations a:hover .name { color: var(--subtext); }
+
+.type {
+    border-radius: 50px;
+    font-size: clamp(12px, 2vw, 22px);
+    padding: 4px 14px;
+    font-family: monospace;
+    transition: transform 0.2s;
+}
+
+.type:hover { transform: scale(1.05); }
 
 .favorite {
-    align-self: end;
     position: absolute;
+    top: 8px;
+    right: 8px;
+    width: clamp(20px, 2.5vw, 36px);
+    height: clamp(20px, 2.5vw, 36px);
+    background: #fff;
+    border: none;
     cursor: pointer;
-    margin: 5px;
-    width: 2.5vw;
-    height: 2.5vw;
-    background-color: #fff;
-    clip-path: polygon(
-        50% 0%,
-        61% 35%,
-        98% 35%,
-        68% 57%,
-        79% 91%,
-        50% 70%,
-        21% 91%,
-        32% 57%,
-        2% 35%,
-        39% 35%
-    );
-    transition: all 0.3s ease;
+    clip-path: polygon(50% 0%,61% 35%,98% 35%,68% 57%,79% 91%,50% 70%,21% 91%,32% 57%,2% 35%,39% 35%);
+    transition: background 0.2s, transform 0.2s;
 }
 
-.favorite:hover {
-    transform: scale(1.1);
-}
+.favorite:hover { transform: scale(1.15); }
+.favorite.active { background: gold; }
 
+/* ── Botão carregar mais ── */
 .forMore {
-    width: 100%;
     display: flex;
     justify-content: center;
-    margin: 64px 0;
+    margin: 48px 0;
 }
 
 .viewMore {
-    color: #fff;
-    font-size: 40px;
-    font-weight: bold;
+    color: var(--text);
+    font-size: 28px;
     font-family: monospace;
+    font-weight: bold;
+    border: 3px solid var(--text);
     border-radius: 12px;
-    border: solid 3px #fff;
-    padding: 3px 30px;
-    background: linear-gradient(135deg, #000, #333);
+    padding: 6px 32px;
+    background: transparent;
     cursor: pointer;
-    transition: all 0.3s ease;
+    transition: background 0.3s, color 0.3s, transform 0.2s;
 }
 
 .viewMore:hover {
-    transition: .5s;
-    background: linear-gradient(135deg, #fff, #ddd);
-    color: #000;
+    background: var(--text);
+    color: var(--bg);
     transform: translateY(-2px);
 }
 
-/* Responsividade */
-@media (max-width: 768px) {
-    .pokemonDiv, .copyPokemon {
-        width: calc(50% - 16px);
-    }
-    
-    .name {
-        font-size: 5vw;
-    }
-    
-    .title, .titleFavorite {
-        font-size: 40px;
-        margin-left: 20px;
-    }
-    
-    .type {
-        font-size: 4vw;
-    }
-    
-    .searchInput {
-        width: 60vw;
-    }
-}
-
-@media (max-width: 480px) {
-    .pokemonDiv, .copyPokemon {
-        width: 100%;
-    }
-    
-    .searchInput {
-        width: 70vw;
-    }
-    
-    .title, .titleFavorite {
-        font-size: 30px;
-    }
-}
-
-/* Animações */
-@keyframes fadeIn {
-    from {
-        opacity: 0;
-        transform: translateY(20px);
-    }
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-.pokemonDiv {
-    animation: fadeIn 0.5s ease forwards;
-}
-
-/* Abaixo é o css da segunda página --------------------------------------------------------------------------------------------------------------------*/
-.pokemon {
-    color: #fff;
-    font-family: monospace;
-    align-self: center;
-    font-size: 5vw;
-}
-
-.pokemon::first-letter {
-    text-transform: uppercase;
-}
-
-.forPokemon {
-    font-size: 5vw;
-    display: flex;
-    flex-direction: column;
-    width: 100vw;
-    height: 100vh;
-}
-
-.pokemonInformations {
-    display: flex;
-    color: #fff;
-    font-family: monospace;
-    align-self: center;
-}
-.divFlex {
-    display: flex;
-    justify-content: center;
-}
-.typePokemon {
-    margin: 10px 30px 0 0;
-    border-radius: 50px;
-    padding: 8px 20px;
-    font-size: inherit;
-}
-.stats {
-    color: #fff;
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    grid-template-rows: 1fr 1fr 1fr;
-    gap: 10px;
-    width: 80%;
-}
-.abilities {
-    color: #fff;
-    margin-right: 10px;
-    font-family: monospace;
-    font-size: 2vw;
-}
-.infos > h1 {
-    padding: 4px 200px;
-    background-color: #222;
-    border-radius: 40px;
-    margin-top: 40px;
-    font-family: monospace;
-    color: #fff;
-    font-size: 50px;
-}
-.atrr {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    font-family: monospace;
-    font-size: 2vw;
-}
-
-.infos {
-    font-size: 30px;
-    display: flex;
-    align-items: center;
-    flex-direction: column;
-}
-.pokemonImg {
-    width: 90%;
-    height: 90%;
-}
-
+/* ── Página do Pokémon ── */
 .back {
-    cursor: pointer;
-    margin: 10px;
-    border-radius: 100%;
-    border: none;
     position: fixed;
+    top: 10px;
+    left: 10px;
     width: 50px;
-    height: 60px;
-    background-color: #fff;
-}
-.arrow {
-    width: 1%;
-    height: 1%;
-    border-top: 10px solid transparent;
-    border-bottom: 10px solid transparent;
-    border-right: 10px solid #000;
-    margin: 20px;
+    height: 50px;
+    border-radius: 50%;
+    border: none;
+    background: var(--text);
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: background 0.2s;
+    z-index: 10;
 }
 
-.back:hover {
-    background-color: #999;
-}
-.titleFavorite {
-    display: none;
-    margin-left: 50px;
-    font-size: 70px;
-    color: #fff;
-    font-family: monospace;
-}
-.favorites {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 12px;
-    margin-left: 20px;
-}
-#text {
-    font-size: 4vw;
-    padding: 0 8vw 0 8vw;
+.back:hover { background: #999; }
+
+.arrow {
+    border-top: 8px solid transparent;
+    border-bottom: 8px solid transparent;
+    border-right: 12px solid var(--bg);
 }
 
 .pokemonBody {
     display: flex;
     justify-content: center;
+    align-items: flex-start;
+    padding: 40px 20px;
+    gap: 40px;
+    flex-wrap: wrap;
+}
+
+.pokemonImg {
+    width: min(40vw, 400px);
+    height: auto;
+}
+
+.forPokemon {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    max-width: 500px;
+}
+
+.pokemonName {
+    font-family: monospace;
+    font-size: clamp(24px, 5vw, 56px);
+    color: var(--text);
+}
+
+.pokemonName::first-letter { text-transform: uppercase; }
+
+.pokemonTypes {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.typePokemon {
+    border-radius: 50px;
+    padding: 6px 20px;
+    font-family: monospace;
+    font-size: clamp(14px, 2vw, 24px);
+}
+
+.infos { display: flex; flex-direction: column; gap: 12px; }
+
+.infos h2 {
+    font-family: monospace;
+    font-size: clamp(18px, 3vw, 36px);
+    color: var(--text);
+    background: var(--surface);
+    border-radius: 40px;
+    padding: 6px 40px;
+    text-align: center;
+}
+
+.abilities {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.ability {
+    background: var(--surface);
+    border-radius: 50px;
+    padding: 4px 16px;
+    font-family: monospace;
+    font-size: clamp(12px, 2vw, 20px);
+    color: var(--text);
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+}
+
+.atrr {
+    display: flex;
+    flex-direction: column;
     align-items: center;
+    font-family: monospace;
+    font-size: clamp(12px, 2vw, 22px);
+    color: var(--text);
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 8px;
 }
 
-/* Códigos abaixo é para deixar o site responsivo */
+/* ── Cores dos tipos ── */
+.fire, .typePokemon.fire { background: linear-gradient(135deg, #ff6b6b, #ee5a24); color: #fff; }
+.water, .typePokemon.water { background: linear-gradient(135deg, #4dabf7, #1c7ed6); color: #fff; }
+.bug, .typePokemon.bug { background: linear-gradient(135deg, #94d82d, #5c940d); color: #fff; }
+.flying, .typePokemon.flying { background: linear-gradient(135deg, #bac8ff, #748ffc); color: #333; }
+.rock, .typePokemon.rock { background: linear-gradient(135deg, #d8b4a0, #a66b38); color: #fff; }
+.poison, .typePokemon.poison { background: linear-gradient(135deg, #b197fc, #ae3ec9); color: #fff; }
+.ground, .typePokemon.ground { background: linear-gradient(135deg, #e5997a, #d9480f); color: #fff; }
+.grass, .typePokemon.grass { background: linear-gradient(135deg, #51cf66, #37b24d); color: #fff; }
+.fighting, .typePokemon.fighting { background: linear-gradient(135deg, #ff8787, #e03131); color: #fff; }
+.psychic, .typePokemon.psychic { background: linear-gradient(135deg, #f783ac, #e64980); color: #fff; }
+.normal, .typePokemon.normal { background: linear-gradient(135deg, #ced4da, #adb5bd); color: #333; }
+.fairy, .typePokemon.fairy { background: linear-gradient(135deg, #fcc2d7, #f06595); color: #333; }
+.electric, .typePokemon.electric { background: linear-gradient(135deg, #ffd43b, #f59f00); color: #333; }
+.ice, .typePokemon.ice { background: linear-gradient(135deg, #a5d8ff, #5c7cfa); color: #333; }
+.steel, .typePokemon.steel { background: linear-gradient(135deg, #adb5bd, #868e96); color: #fff; }
+.ghost, .typePokemon.ghost { background: linear-gradient(135deg, #b197fc, #845ef7); color: #fff; }
+.dark, .typePokemon.dark { background: linear-gradient(135deg, #5f3dc4, #3b1f8e); color: #fff; }
+.dragon, .typePokemon.dragon { background: linear-gradient(135deg, #845ef7, #5f3dc4); color: #fff; }
 
-/* Primeira página */
-@media (max-width: 1200px) {
-    #toggleMode {
-        font-size: 2.5vw;
-        width: 15vw;
-    }
-    .pokemons {
-        flex-direction: column;
-        align-items: center;
-        flex-wrap: nowrap;
-    }
-    .pokemonDiv {
-        width: 70%;
-        height: 70%;
-    }
-    .sprite {
-        width: 30vw;
-        height: 30vw;
-    }
-    .favorite {
-        width: 5vw;
-        height: 5vw;
-    }
-    .name {
-        font-size: 5vw;
-    }
-    .favorites {
-        
-        justify-content: center;
-    }
-    .title, .titleFavorite {
-        font-size: 10vw;
-    }
-    .copyPokemon {
-        width: 70%;
-        height: 70%;
-    }
+/* ── Animações ── */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
 }
 
-/* Segunda página */
-@media (max-width: 800px) {
-    .divFlex {
-        flex-direction: column;
-        justify-content: center;
-        align-items: center;
+/* ── Responsivo ── */
+@media (max-width: 900px) {
+    .pokemonDiv { width: calc(50% - 16px); }
+    .sprite { width: 28vw; height: 28vw; }
+    .favorite { width: 5vw; height: 5vw; }
+}
 
-    }
-    .pokemon {
-        font-size: 10vw;
-    }
-    .pokemonBody {
-        width: 100%;
-        height: 100%;
-    }
-    body {
-        font-size: 25px;
-    }
-    .abilities, .atrr, .typePokemon, .text{
-        font-size: 5vw; 
-    }
-
+@media (max-width: 500px) {
+    .pokemonDiv { width: 100%; }
+    .searchInput { width: 65vw; }
+    .sprite { width: 40vw; height: 40vw; }
 }

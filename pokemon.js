@@ -1,66 +1,24 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const title = document.querySelector('title')
-    const status = document.querySelector('.stats')
-    const backButton = document.querySelector('.back')
-    const png = document.querySelector('img')
-    const habilidades = document.querySelector('.abilities')
-    const name = document.querySelector('.pokemon')
-    const infos = document.querySelector('.pokemonInformations')
-    const API = 'https://pokeapi.co/api/v2/pokemon/'
-    const urlParams = new URLSearchParams(window.location.search);
-    const pokemonName = urlParams.get('name')
-    let nome = pokemonName
-    backButton.onclick = e => window.location.href = './index.html'
-    title.innerHTML = nome[0].toUpperCase() + nome.slice(1)
-    fetch(API + pokemonName)
-        .then(resp => resp.json())
-        .then(obj => {
-            name.innerHTML = obj.name + `#${obj.id}`
-            obj.types.forEach(type => {
-                infos.innerHTML += `<div class="typePokemon ${type.type.name}">${type.type.name}</div>`
-            })
-            obj.stats.forEach(stat => {
-                status.innerHTML += `<div class="atrr"> <div>${stat.stat.name}</div> <div>${stat.base_stat}</div> </div>`
-            })
-            obj.abilities.forEach(e => {
-                habilidades.innerHTML += `<div class="ability">${e.ability.name}</div>`
-            })
-            png.src = obj.sprites.other["official-artwork"].front_default
-        })
-    if (localStorage.getItem('white')) {
-        document.body.style.backgroundColor = '#f4f4f4'
-        name.style.color = '#000'
-        habilidades.style.color = '#000'
-        status.style.color = '#000'
-        const folhasDeEstilo = document.styleSheets;
+const API = 'https://pokeapi.co/api/v2/pokemon/';
+const name = new URLSearchParams(location.search).get('name');
 
-        const folha = folhasDeEstilo[2];
+if (!name) location.href = './index.html';
 
-        for (let i = 0; i < folha.cssRules.length; i++) {
-            const regra = folha.cssRules[i];
+document.title = name[0].toUpperCase() + name.slice(1);
+document.body.classList.add(localStorage.getItem('theme') === 'light' ? 'light' : 'dark');
 
-            if (regra.selectorText === '.arrow') {
-                regra.style.borderRight = '10px solid #fff';  // Alterar a cor de fundo
-            }
-            if (regra.selectorText === '.back') {
-                regra.style.backgroundColor = '#000';  // Alterar a cor de fundo
-            }
-        }
-    } else {
-        document.body.style.backgroundColor = '#222'
-        name.style.color = '#fff'
-        habilidades.style.color = '#fff'
-        status.style.color = '#fff'
-
-        for (let i = 0; i < folha.cssRules.length; i++) {
-            const regra = folha.cssRules[i];
-
-            if (regra.selectorText === '.arrow') {
-                regra.style.borderRight = '10px solid #000';  // Alterar a cor de fundo
-            }
-            if (regra.selectorText === '.back') {
-                regra.style.backgroundColor = '#fff';  // Alterar a cor de fundo
-            }
-        }
-    }
-})
+fetch(API + name)
+    .then(r => r.json())
+    .then(p => {
+        document.querySelector('.pokemonImg').src = p.sprites.other['official-artwork'].front_default;
+        document.querySelector('.pokemonName').textContent = `${p.name} #${p.id}`;
+        document.querySelector('.pokemonTypes').innerHTML = p.types.map(t =>
+            `<span class="type ${t.type.name}">${t.type.name}</span>`).join('');
+        document.querySelector('.abilities').innerHTML = p.abilities.map(a =>
+            `<div class="ability">${a.ability.name}</div>`).join('');
+        document.querySelector('.stats').innerHTML = p.stats.map(s =>
+            `<div class="atrr"><span>${s.stat.name}</span><span>${s.base_stat}</span></div>`).join('');
+    })
+    .catch(() => {
+        alert('Pokémon não encontrado!');
+        location.href = './index.html';
+    });
